@@ -1,0 +1,1576 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GYM bookers - رزرو باشگاه آنلاین</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a4c96 0%, #2563eb 50%, #1d4ed8 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+        
+        .sport-card, .gym-card {
+            background: linear-gradient(145deg, #1e40af, #1e3a8a);
+            border: 2px solid #3b82f6;
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+        }
+        
+        .admin-tab {
+            background: transparent;
+            color: #9ca3af;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-tab.active {
+            color: #3b82f6;
+            border-bottom-color: #3b82f6;
+        }
+        
+        .admin-tab:hover {
+            color: #60a5fa;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .animate-fadeInUp {
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .animate-slideInLeft {
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        .animate-slideInRight {
+            animation: slideInRight 0.8s ease-out;
+        }
+        
+        .animate-bounceIn {
+            animation: bounceIn 0.8s ease-out;
+        }
+        
+        .animate-pulse-custom {
+            animation: pulse 2s infinite;
+        }
+        
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        /* Mobile Optimizations */
+        @media (max-width: 768px) {
+            .sport-card, .gym-card {
+                padding: 1rem;
+            }
+            
+            .text-6xl {
+                font-size: 3rem;
+            }
+            
+            .text-4xl {
+                font-size: 2rem;
+            }
+            
+            .text-3xl {
+                font-size: 1.5rem;
+            }
+            
+            .text-2xl {
+                font-size: 1.25rem;
+            }
+            
+            .search-container {
+                max-width: 100%;
+                padding: 0 1rem;
+            }
+            
+            .filter-section {
+                padding: 1rem;
+            }
+            
+            .grid {
+                gap: 1rem;
+            }
+        }
+        
+        @media (max-width: 640px) {
+            .grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3.xl\\:grid-cols-4 {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+            
+            .grid-cols-1.md\\:grid-cols-2.lg\\:grid-cols-3 {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+            
+            .grid-cols-1.md\\:grid-cols-4 {
+                grid-template-columns: repeat(1, minmax(0, 1fr));
+            }
+            
+            .text-4xl {
+                font-size: 1.75rem;
+            }
+            
+            .py-8 {
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+            
+            .px-4 {
+                padding-left: 0.5rem;
+                padding-right: 0.5rem;
+            }
+        }
+        
+        .search-container {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .search-results {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: linear-gradient(145deg, #1e40af, #1e3a8a);
+            border: 2px solid #3b82f6;
+            border-radius: 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            z-index: 50;
+            display: none;
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.4);
+        }
+        
+        .search-result-item {
+            padding: 0.75rem;
+            border-bottom: 1px solid #3b82f6;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-result-item:hover {
+            background: linear-gradient(145deg, #2563eb, #1d4ed8);
+            transform: translateX(5px);
+        }
+        
+        .filter-section {
+            background: linear-gradient(145deg, #1e40af, #1e3a8a);
+            border: 2px solid #3b82f6;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-900 via-indigo-900 to-purple-900 text-white min-h-screen">
+    <!-- Header -->
+    <header class="gradient-bg py-4 md:py-6 px-4 shadow-2xl">
+        <div class="container mx-auto">
+            <div class="flex items-center justify-between">
+                <nav class="hidden md:flex space-x-reverse space-x-6">
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">خانه</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">درباره ما</a>
+                    <a href="#" class="text-gray-300 hover:text-white transition-colors">تماس</a>
+                    <button onclick="showAdminLogin()" class="text-gray-300 hover:text-white transition-colors bg-transparent border border-gray-600 px-3 py-1 rounded">ورود مدیر</button>
+                </nav>
+                <h1 class="text-2xl md:text-3xl font-bold text-white animate-pulse-custom">🏋️ GYM bookers</h1>
+                <!-- Mobile Menu Button -->
+                <button class="md:hidden text-white" onclick="toggleMobileMenu()">
+                    <div class="w-6 h-6 flex flex-col justify-center items-center">
+                        <span class="block w-5 h-0.5 bg-white mb-1"></span>
+                        <span class="block w-5 h-0.5 bg-white mb-1"></span>
+                        <span class="block w-5 h-0.5 bg-white"></span>
+                    </div>
+                </button>
+            </div>
+            <!-- Mobile Menu -->
+            <nav id="mobile-menu" class="hidden md:hidden mt-4 space-y-2">
+                <a href="#" class="block text-gray-300 hover:text-white transition-colors py-2">خانه</a>
+                <a href="#" class="block text-gray-300 hover:text-white transition-colors py-2">درباره ما</a>
+                <a href="#" class="block text-gray-300 hover:text-white transition-colors py-2">تماس</a>
+                <button onclick="showAdminLogin()" class="block text-gray-300 hover:text-white transition-colors bg-transparent border border-gray-600 px-3 py-2 rounded w-full text-right">ورود مدیر</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Welcome Section -->
+        <div id="welcome-section" class="text-center mb-12">
+            <div class="animate-bounceIn">
+                <div class="text-6xl mb-4 animate-float">🏋️‍♂️</div>
+            </div>
+            <h2 class="text-4xl md:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent animate-slideInLeft">
+                به بهترین پلتفرم رزرو باشگاه خوش آمدید
+            </h2>
+            <p class="text-xl md:text-2xl text-gray-300 mb-8 animate-slideInRight">باشگاه مورد نظر خود را جستجو کنید</p>
+            
+            <!-- Search Bar -->
+            <div class="search-container mb-8 animate-fadeInUp" style="animation-delay: 0.5s">
+                <div class="relative">
+                    <input type="text" id="main-search" placeholder="جستجو باشگاه، ورزش یا منطقه..." 
+                           class="w-full bg-gradient-to-r from-blue-800 to-indigo-800 border-2 border-blue-400 rounded-full px-6 py-4 text-lg md:text-xl text-white placeholder-blue-200 focus:border-yellow-400 focus:outline-none transition-all duration-300 hover:shadow-lg hover:shadow-blue-400/40 focus:shadow-yellow-400/40">
+                    <button class="absolute left-4 top-1/2 transform -translate-y-1/2 text-yellow-400 hover:text-yellow-300 transition-colors text-xl">
+                        🔍
+                    </button>
+                </div>
+                <div id="search-results" class="search-results"></div>
+            </div>
+        </div>
+
+        <!-- Sports Selection -->
+        <div id="sports-section" class="mb-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-6">
+                <div class="sport-card rounded-xl p-4 md:p-6 card-hover cursor-pointer animate-bounceIn" style="animation-delay: 0.1s" onclick="selectSport('bodybuilding')">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-float">💪</div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-yellow-400 to-orange-500 bg-clip-text text-transparent">بدنسازی</h3>
+                        <p class="text-gray-400 text-sm md:text-base">تقویت عضلات و آمادگی جسمانی</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card rounded-xl p-4 md:p-6 card-hover cursor-pointer animate-bounceIn" style="animation-delay: 0.2s" onclick="selectSport('football')">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-float" style="animation-delay: 0.5s">⚽</div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-green-400 to-emerald-500 bg-clip-text text-transparent">فوتبال</h3>
+                        <p class="text-gray-400 text-sm md:text-base">محبوب‌ترین ورزش ایران</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card rounded-xl p-4 md:p-6 card-hover cursor-pointer animate-bounceIn" style="animation-delay: 0.3s" onclick="selectSport('swimming')">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-float" style="animation-delay: 1s">🏊‍♂️</div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">شنا</h3>
+                        <p class="text-gray-400 text-sm md:text-base">ورزش کامل بدن</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card rounded-xl p-4 md:p-6 card-hover cursor-pointer animate-bounceIn" style="animation-delay: 0.4s" onclick="selectSport('volleyball')">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-float" style="animation-delay: 1.5s">🏐</div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-orange-400 to-red-500 bg-clip-text text-transparent">والیبال</h3>
+                        <p class="text-gray-400 text-sm md:text-base">ورزش تیمی و هیجان‌انگیز</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card rounded-xl p-4 md:p-6 card-hover cursor-pointer animate-bounceIn" style="animation-delay: 0.5s" onclick="selectSport('basketball')">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-float" style="animation-delay: 2s">🏀</div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-red-400 to-pink-500 bg-clip-text text-transparent">بسکتبال</h3>
+                        <p class="text-gray-400 text-sm md:text-base">ورزش سرعت و دقت</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card rounded-xl p-4 md:p-6 card-hover cursor-pointer animate-bounceIn" style="animation-delay: 0.6s" onclick="selectSport('tennis')">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-float" style="animation-delay: 2.5s">🎾</div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-lime-400 to-green-500 bg-clip-text text-transparent">تنیس</h3>
+                        <p class="text-gray-400 text-sm md:text-base">ورزش تکنیکی و هیجان‌انگیز</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card rounded-xl p-4 md:p-6 card-hover cursor-pointer animate-bounceIn" style="animation-delay: 0.7s" onclick="selectSport('wrestling')">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-float" style="animation-delay: 3s">🤼‍♂️</div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-purple-400 to-indigo-500 bg-clip-text text-transparent">کشتی</h3>
+                        <p class="text-gray-400 text-sm md:text-base">ورزش باستانی ایران</p>
+                    </div>
+                </div>
+                
+                <div class="sport-card rounded-xl p-4 md:p-6 card-hover cursor-pointer animate-bounceIn" style="animation-delay: 0.8s" onclick="selectSport('kickboxing')">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-float" style="animation-delay: 3.5s">🥊</div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-red-500 to-orange-600 bg-clip-text text-transparent">کیک بوکس</h3>
+                        <p class="text-gray-400 text-sm md:text-base">دفاع شخصی و آمادگی کاردیو</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gyms List -->
+        <div id="gyms-section" class="hidden">
+            <div class="flex items-center justify-between mb-8">
+                <button onclick="goBack()" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg transition-colors">
+                    ← بازگشت
+                </button>
+                <h3 class="text-3xl font-bold" id="sport-title">باشگاه‌های بدنسازی</h3>
+            </div>
+            
+            <!-- Filters -->
+            <div class="filter-section">
+                <h4 class="text-xl font-bold mb-4 text-blue-400">🔍 فیلترها</h4>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">قیمت:</label>
+                        <select id="price-filter" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white">
+                            <option value="">همه قیمت‌ها</option>
+                            <option value="low">کمتر از 150 هزار</option>
+                            <option value="medium">150-200 هزار</option>
+                            <option value="high">بیشتر از 200 هزار</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">منطقه:</label>
+                        <select id="area-filter" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white">
+                            <option value="">همه مناطق</option>
+                            <option value="ولیعصر">ولیعصر</option>
+                            <option value="آزادی">آزادی</option>
+                            <option value="انقلاب">انقلاب</option>
+                            <option value="شریعتی">شریعتی</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">امتیاز:</label>
+                        <select id="rating-filter" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white">
+                            <option value="">همه امتیازها</option>
+                            <option value="4.5">4.5+ ستاره</option>
+                            <option value="4.0">4.0+ ستاره</option>
+                            <option value="3.5">3.5+ ستاره</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-2">امکانات:</label>
+                        <select id="facility-filter" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-3 py-2 text-white">
+                            <option value="">همه امکانات</option>
+                            <option value="سونا">سونا</option>
+                            <option value="جکوزی">جکوزی</option>
+                            <option value="پارکینگ">پارکینگ</option>
+                            <option value="مربی">مربی شخصی</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="applyFilters()" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">
+                    اعمال فیلتر
+                </button>
+                <button onclick="clearFilters()" class="mt-4 mr-2 bg-gray-600 hover:bg-gray-700 text-white px-6 py-2 rounded-lg transition-colors">
+                    پاک کردن فیلترها
+                </button>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="gyms-container">
+                <!-- Gyms will be populated here -->
+            </div>
+        </div>
+
+        <!-- Gym Details -->
+        <div id="gym-details" class="hidden">
+            <div class="flex justify-end mb-6 animate-slideInRight">
+                <button onclick="goBackToGyms()" class="bg-gray-700 hover:bg-gray-600 px-4 py-2 rounded-lg transition-colors">
+                    ← بازگشت به لیست
+                </button>
+            </div>
+            
+            <div class="gym-card rounded-xl p-6 md:p-8 animate-fadeInUp">
+                <!-- Header Section -->
+                <div class="border-b border-gray-600 pb-6 mb-8">
+                    <div class="text-center mb-6 animate-bounceIn">
+                        <div class="text-6xl md:text-8xl mb-4 animate-float">🏋️‍♂️</div>
+                    </div>
+                    <div class="flex flex-col md:flex-row items-center justify-between mb-4 animate-slideInLeft">
+                        <h2 class="text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent text-center md:text-right mb-4 md:mb-0" id="gym-name">نام باشگاه</h2>
+                        <div class="flex items-center space-x-reverse space-x-2 animate-pulse-custom">
+                            <span class="text-yellow-400 text-2xl md:text-3xl">⭐</span>
+                            <span class="text-xl md:text-2xl font-bold" id="gym-rating">4.8</span>
+                        </div>
+                    </div>
+                    <div class="text-2xl md:text-3xl font-bold text-green-400 mb-2 text-center animate-slideInRight" id="gym-price">قیمت</div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 md:gap-8">
+                    <div class="space-y-8">
+                        <!-- About Section -->
+                        <div class="bg-gradient-to-r from-gray-800 to-gray-700 rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center ml-3">
+                                    <span class="text-white text-sm">ℹ️</span>
+                                </div>
+                                <h4 class="text-2xl font-bold text-blue-400">درباره باشگاه</h4>
+                            </div>
+                            <p class="text-gray-200 leading-relaxed text-lg" id="gym-description">توضیحات باشگاه</p>
+                        </div>
+                        
+                        <!-- Facilities Section -->
+                        <div class="bg-gradient-to-r from-gray-800 to-gray-700 rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-8 h-8 bg-green-500 rounded-full flex items-center justify-center ml-3">
+                                    <span class="text-white text-sm">⚡</span>
+                                </div>
+                                <h4 class="text-2xl font-bold text-green-400">امکانات</h4>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2" id="gym-facilities">
+                                <!-- Facilities will be populated -->
+                            </div>
+                        </div>
+                        
+                        <!-- Address Section -->
+                        <div class="bg-gradient-to-r from-gray-800 to-gray-700 rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-8 h-8 bg-red-500 rounded-full flex items-center justify-center ml-3">
+                                    <span class="text-white text-sm">📍</span>
+                                </div>
+                                <h4 class="text-2xl font-bold text-red-400">آدرس</h4>
+                            </div>
+                            <p class="text-gray-200 text-lg" id="gym-address">آدرس باشگاه</p>
+                        </div>
+                        
+                        <!-- Website Link -->
+                        <div class="bg-gradient-to-r from-gray-800 to-gray-700 rounded-xl p-6">
+                            <div class="flex items-center mb-4">
+                                <div class="w-8 h-8 bg-purple-500 rounded-full flex items-center justify-center ml-3">
+                                    <span class="text-white text-sm">🌐</span>
+                                </div>
+                                <h4 class="text-2xl font-bold text-purple-400">وب‌سایت</h4>
+                            </div>
+                            <a href="#" id="gym-link" class="text-blue-400 hover:text-blue-300 underline text-lg transition-colors" target="_blank">
+                                مشاهده وب‌سایت باشگاه
+                            </a>
+                        </div>
+                        
+                        <!-- Reserve Button -->
+                        <button onclick="reserveGym()" class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-6 px-8 rounded-xl text-2xl transition-all transform hover:scale-105 shadow-2xl">
+                            🎯 رزرو باشگاه
+                        </button>
+                    </div>
+                    
+                    <!-- Images Section -->
+                    <div>
+                        <div class="flex items-center mb-6">
+                            <div class="w-8 h-8 bg-yellow-500 rounded-full flex items-center justify-center ml-3">
+                                <span class="text-white text-sm">📸</span>
+                            </div>
+                            <h4 class="text-2xl font-bold text-yellow-400">تصاویر باشگاه</h4>
+                        </div>
+                        <div class="grid grid-cols-1 gap-4" id="gym-images">
+                            <!-- Images will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Login Modal -->
+        <div id="admin-login-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+            <div class="bg-gray-800 rounded-xl p-8 max-w-md w-full mx-4">
+                <h3 class="text-2xl font-bold mb-6 text-center text-red-400">🔐 ورود مدیر سیستم</h3>
+                
+                <form id="admin-login-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">کد مدیریت:</label>
+                        <input type="password" id="admin-code" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="کد مخصوص مدیر را وارد کنید" required>
+                    </div>
+                    
+                    <div class="flex space-x-reverse space-x-4 pt-4">
+                        <button type="submit" class="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                            ورود
+                        </button>
+                        <button type="button" onclick="closeAdminLogin()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                            انصراف
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin-panel" class="hidden">
+            <div class="bg-red-900 text-white p-4 mb-6 rounded-lg">
+                <div class="flex justify-between items-center">
+                    <h2 class="text-2xl font-bold">🛠️ پنل مدیریت سیستم</h2>
+                    <button onclick="logoutAdmin()" class="bg-red-700 hover:bg-red-800 px-4 py-2 rounded-lg transition-colors">
+                        خروج
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin Tabs -->
+            <div class="mb-6">
+                <div class="flex space-x-reverse space-x-2 border-b border-gray-600">
+                    <button onclick="showAdminTab('sports')" id="sports-tab" class="admin-tab active px-4 py-2 font-medium">مدیریت ورزش‌ها</button>
+                    <button onclick="showAdminTab('gyms')" id="gyms-tab" class="admin-tab px-4 py-2 font-medium">مدیریت باشگاه‌ها</button>
+                </div>
+            </div>
+
+            <!-- Sports Management -->
+            <div id="admin-sports" class="admin-content">
+                <div class="gym-card rounded-xl p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-blue-400">افزودن ورزش جدید</h3>
+                    <form id="add-sport-form" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">نام ورزش:</label>
+                            <input type="text" id="sport-name" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">کلید ورزش (انگلیسی):</label>
+                            <input type="text" id="sport-key" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">ایموجی:</label>
+                            <input type="text" id="sport-emoji" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">توضیحات:</label>
+                            <input type="text" id="sport-description" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                        </div>
+                        <div class="md:col-span-2">
+                            <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                                افزودن ورزش
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="gym-card rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-red-400">ورزش‌های موجود</h3>
+                    <div id="existing-sports" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Sports will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gyms Management -->
+            <div id="admin-gyms" class="admin-content hidden">
+                <div class="gym-card rounded-xl p-6 mb-6">
+                    <h3 class="text-xl font-bold mb-4 text-blue-400">افزودن باشگاه جدید</h3>
+                    <form id="add-gym-form" class="space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">نام باشگاه:</label>
+                                <input type="text" id="gym-name-input" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">ورزش مربوطه:</label>
+                                <select id="gym-sport-select" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                                    <option value="">انتخاب ورزش</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">قیمت (تومان/ماه):</label>
+                                <input type="text" id="gym-price-input" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">امتیاز (1-5):</label>
+                                <input type="number" id="gym-rating-input" min="1" max="5" step="0.1" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">منطقه:</label>
+                                <input type="text" id="gym-area-input" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">قیمت عددی (برای فیلتر):</label>
+                                <input type="number" id="gym-price-num-input" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">توضیحات:</label>
+                            <textarea id="gym-description-input" rows="3" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">آدرس:</label>
+                            <textarea id="gym-address-input" rows="2" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">لینک وب‌سایت:</label>
+                            <input type="url" id="gym-link-input" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">امکانات (هر کدام در خط جداگانه):</label>
+                            <textarea id="gym-facilities-input" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="مثال:&#10;دستگاه‌های مدرن&#10;سونا و جکوزی&#10;مربی حرفه‌ای" required></textarea>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-medium mb-2">لینک تصاویر (هر کدام در خط جداگانه):</label>
+                            <textarea id="gym-images-input" rows="4" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" placeholder="مثال:&#10;https://example.com/image1.jpg&#10;https://example.com/image2.jpg"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                            افزودن باشگاه
+                        </button>
+                    </form>
+                </div>
+
+                <div class="gym-card rounded-xl p-6">
+                    <h3 class="text-xl font-bold mb-4 text-red-400">باشگاه‌های موجود</h3>
+                    <div class="mb-4">
+                        <select id="filter-sport" class="bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" onchange="filterGyms()">
+                            <option value="">همه ورزش‌ها</option>
+                        </select>
+                    </div>
+                    <div id="existing-gyms" class="space-y-4">
+                        <!-- Gyms will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Reservation Modal -->
+        <div id="reservation-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+            <div class="bg-gray-800 rounded-xl p-8 max-w-md w-full mx-4">
+                <h3 class="text-2xl font-bold mb-6 text-center">رزرو باشگاه</h3>
+                
+                <form id="reservation-form" class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">نام و نام خانوادگی:</label>
+                        <input type="text" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">شماره تماس:</label>
+                        <input type="tel" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">تاریخ مراجعه:</label>
+                        <input type="date" class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">ساعت مراجعه:</label>
+                        <select class="w-full bg-gray-700 border border-gray-600 rounded-lg px-4 py-2 text-white" required>
+                            <option value="">انتخاب ساعت</option>
+                            <option value="08:00">08:00</option>
+                            <option value="10:00">10:00</option>
+                            <option value="14:00">14:00</option>
+                            <option value="16:00">16:00</option>
+                            <option value="18:00">18:00</option>
+                            <option value="20:00">20:00</option>
+                        </select>
+                    </div>
+                    
+                    <div class="flex space-x-reverse space-x-4 pt-4">
+                        <button type="submit" class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                            تایید رزرو
+                        </button>
+                        <button type="button" onclick="closeReservationModal()" class="flex-1 bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg transition-colors">
+                            انصراف
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const gymsData = {
+            bodybuilding: [
+                {id: 1, name: "باشگاه آتلاس", description: "باشگاه مجهز بدنسازی با تجهیزات مدرن", address: "ولیعصر، پلاک 1250", link: "https://atlas-gym.ir", facilities: ["سونا و جکوزی", "مربی شخصی", "پارکینگ"], rating: 4.8, price: "150,000 تومان/ماه", priceNum: 150000, area: "ولیعصر"},
+                {id: 2, name: "باشگاه پاور جیم", description: "باشگاه تخصصی بدنسازی و قدرت", address: "کریمخان زند، پلاک 45", link: "https://powergym.ir", facilities: ["کراس فیت", "مشاوره تغذیه", "Wi-Fi"], rating: 4.6, price: "180,000 تومان/ماه", priceNum: 180000, area: "کریمخان"}
+            ],
+            football: [
+                {id: 8, name: "آکادمی پرسپولیس", description: "آکادمی فوتبال با استانداردهای بین‌المللی", address: "آزادی، ساختمان 3", link: "https://persepolis.ir", facilities: ["زمین چمن", "مربی UEFA", "پزشک ورزشی"], rating: 4.9, price: "200,000 تومان/ماه", priceNum: 200000, area: "آزادی"},
+                {id: 9, name: "باشگاه فوتبال شهر", description: "مجموعه فوتبال محلی برای تمام سنین", address: "انقلاب، پارک شهر", link: "https://city-football.ir", facilities: ["2 زمین فوتبال", "کلاس کودکان", "پارکینگ"], rating: 4.5, price: "120,000 تومان/ماه", priceNum: 120000, area: "انقلاب"}
+            ],
+            swimming: [
+                {id: 10, name: "مجموعه آبی آزادی", description: "بزرگترین مجموعه شنا تهران", address: "آزادی، ساختمان شنا", link: "https://azadi-swimming.ir", facilities: ["استخر المپیک", "سونا", "جکوزی"], rating: 4.8, price: "180,000 تومان/ماه", priceNum: 180000, area: "آزادی"}
+            ],
+            volleyball: [
+                {id: 11, name: "باشگاه والیبال قهرمان", description: "باشگاه تخصصی والیبال", address: "شریعتی، شهید شیرودی", link: "https://champion-volleyball.ir", facilities: ["2 زمین والیبال", "مربی ملی", "تریبون"], rating: 4.7, price: "140,000 تومان/ماه", priceNum: 140000, area: "شریعتی"}
+            ],
+            basketball: [
+                {id: 12, name: "باشگاه بسکتبال آریا", description: "باشگاه بسکتبال با زمین‌های استاندارد", address: "ولیعصر، مجموعه ورزشی", link: "https://aria-basketball.ir", facilities: ["زمین NBA", "مربی باتجربه", "سالن تماشاگران"], rating: 4.6, price: "160,000 تومان/ماه", priceNum: 160000, area: "ولیعصر"}
+            ],
+            tennis: [
+                {id: 4, name: "باشگاه تنیس آزادی", description: "مجموعه تنیس با مربیان بین‌المللی", address: "آزادی، پلاک 200", link: "https://azadi-tennis.ir", facilities: ["4 زمین تنیس", "مربی بین‌المللی", "فروشگاه"], rating: 4.9, price: "200,000 تومان/ماه", priceNum: 200000, area: "آزادی"}
+            ],
+            wrestling: [
+                {id: 13, name: "باشگاه کشتی پهلوان", description: "باشگاه کشتی با سنت‌های اصیل", address: "انقلاب، زورخانه پهلوان", link: "https://pahlavan-wrestling.ir", facilities: ["تشک حرفه‌ای", "مربی قهرمان", "برنامه تغذیه"], rating: 4.8, price: "150,000 تومان/ماه", priceNum: 150000, area: "انقلاب"}
+            ],
+            kickboxing: [
+                {id: 6, name: "باشگاه فایت کلوب", description: "باشگاه تخصصی رزمی", address: "انقلاب، کارگر، پلاک 156", link: "https://fightclub.ir", facilities: ["رینگ حرفه‌ای", "کیسه تمرینی", "تشک ایمنی"], rating: 4.7, price: "160,000 تومان/ماه", priceNum: 160000, area: "انقلاب"}
+            ]
+        };
+
+        let currentSport = '';
+        let currentGym = null;
+        let isAdminLoggedIn = false;
+        let nextGymId = 14;
+        let filteredGyms = [];
+        
+        const ADMIN_CODE = "ADMIN2024@SPORT";
+
+        // Search functionality
+        function initSearch() {
+            const searchInput = document.getElementById('main-search');
+            const searchResults = document.getElementById('search-results');
+            
+            searchInput.addEventListener('input', function() {
+                const query = this.value.trim();
+                if (query.length < 2) {
+                    searchResults.style.display = 'none';
+                    return;
+                }
+                
+                const results = searchGyms(query);
+                displaySearchResults(results);
+            });
+            
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                }
+            });
+        }
+
+        function searchGyms(query) {
+            const allGyms = [];
+            Object.keys(gymsData).forEach(sport => {
+                gymsData[sport].forEach(gym => {
+                    allGyms.push({...gym, sport});
+                });
+            });
+            
+            return allGyms.filter(gym => 
+                gym.name.includes(query) || 
+                gym.description.includes(query) || 
+                gym.address.includes(query) ||
+                gym.area.includes(query) ||
+                getSportName(gym.sport).includes(query)
+            );
+        }
+
+        function displaySearchResults(results) {
+            const searchResults = document.getElementById('search-results');
+            
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="search-result-item text-gray-400">نتیجه‌ای یافت نشد</div>';
+            } else {
+                searchResults.innerHTML = results.map(gym => `
+                    <div class="search-result-item" onclick="selectGymFromSearch(${gym.id})">
+                        <div class="font-bold">${gym.name}</div>
+                        <div class="text-sm text-gray-400">${getSportName(gym.sport)} - ${gym.area}</div>
+                        <div class="text-sm text-green-400">${gym.price}</div>
+                    </div>
+                `).join('');
+            }
+            
+            searchResults.style.display = 'block';
+        }
+
+        function selectGymFromSearch(gymId) {
+            document.getElementById('search-results').style.display = 'none';
+            showGymDetails(gymId);
+        }
+
+        function getSportName(sportKey) {
+            const names = {
+                bodybuilding: 'بدنسازی', football: 'فوتبال', swimming: 'شنا',
+                volleyball: 'والیبال', basketball: 'بسکتبال', tennis: 'تنیس',
+                wrestling: 'کشتی', kickboxing: 'کیک بوکس'
+            };
+            return names[sportKey] || sportKey;
+        }
+
+        // Filter functionality
+        function applyFilters() {
+            const priceFilter = document.getElementById('price-filter').value;
+            const areaFilter = document.getElementById('area-filter').value;
+            const ratingFilter = document.getElementById('rating-filter').value;
+            const facilityFilter = document.getElementById('facility-filter').value;
+            
+            let gyms = gymsData[currentSport] || [];
+            
+            if (priceFilter) {
+                gyms = gyms.filter(gym => {
+                    if (priceFilter === 'low') return gym.priceNum < 150000;
+                    if (priceFilter === 'medium') return gym.priceNum >= 150000 && gym.priceNum <= 200000;
+                    if (priceFilter === 'high') return gym.priceNum > 200000;
+                    return true;
+                });
+            }
+            
+            if (areaFilter) {
+                gyms = gyms.filter(gym => gym.area.includes(areaFilter));
+            }
+            
+            if (ratingFilter) {
+                gyms = gyms.filter(gym => gym.rating >= parseFloat(ratingFilter));
+            }
+            
+            if (facilityFilter) {
+                gyms = gyms.filter(gym => 
+                    gym.facilities.some(facility => facility.includes(facilityFilter))
+                );
+            }
+            
+            filteredGyms = gyms;
+            displayFilteredGyms(gyms);
+        }
+
+        function clearFilters() {
+            document.getElementById('price-filter').value = '';
+            document.getElementById('area-filter').value = '';
+            document.getElementById('rating-filter').value = '';
+            document.getElementById('facility-filter').value = '';
+            filteredGyms = [];
+            displayGyms(currentSport);
+        }
+
+        function displayFilteredGyms(gyms) {
+            const container = document.getElementById('gyms-container');
+            container.innerHTML = gyms.map(gym => `
+                <div class="gym-card rounded-xl p-8 card-hover cursor-pointer animate-fadeInUp min-h-[400px]" onclick="showGymDetails(${gym.id})">
+                    <div class="text-center mb-6">
+                        <div class="text-5xl mb-4">🏋️‍♂️</div>
+                    </div>
+                    <h4 class="text-3xl font-bold mb-6 text-center bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">${gym.name}</h4>
+                    
+                    <!-- Price and Rating Box -->
+                    <div class="bg-gradient-to-r from-gray-700 to-gray-600 rounded-lg p-4 mb-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span class="text-yellow-400 text-2xl">⭐</span>
+                                <span class="mr-2 text-xl font-bold text-white">${gym.rating}</span>
+                            </div>
+                            <div class="text-green-400 font-bold text-xl">${gym.price}</div>
+                        </div>
+                        <div class="text-center mt-2">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">${getSportName(currentSport)}</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-300 text-base mb-6 leading-relaxed">${gym.description}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${gym.facilities.slice(0, 3).map(facility => 
+                            `<span class="bg-blue-900 text-blue-200 text-sm px-3 py-2 rounded-lg">${facility}</span>`
+                        ).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function selectSport(sport) {
+            currentSport = sport;
+            document.getElementById('sports-section').classList.add('hidden');
+            document.getElementById('welcome-section').classList.add('hidden');
+            document.getElementById('gyms-section').classList.remove('hidden');
+            
+            const sportTitles = {
+                bodybuilding: 'باشگاه‌های بدنسازی',
+                football: 'باشگاه‌های فوتبال',
+                swimming: 'باشگاه‌های شنا',
+                volleyball: 'باشگاه‌های والیبال',
+                basketball: 'باشگاه‌های بسکتبال',
+                tennis: 'باشگاه‌های تنیس',
+                wrestling: 'باشگاه‌های کشتی',
+                kickboxing: 'باشگاه‌های کیک بوکس'
+            };
+            
+            document.getElementById('sport-title').textContent = sportTitles[sport];
+            displayGyms(sport);
+        }
+
+        function displayGyms(sport) {
+            const container = document.getElementById('gyms-container');
+            const gyms = gymsData[sport];
+            
+            container.innerHTML = gyms.map((gym, index) => `
+                <div class="gym-card rounded-xl p-8 card-hover cursor-pointer animate-fadeInUp min-h-[400px]" 
+                     style="animation-delay: ${index * 0.1}s" onclick="showGymDetails(${gym.id})">
+                    <div class="text-center mb-6">
+                        <div class="text-5xl mb-4">🏋️‍♂️</div>
+                    </div>
+                    <h4 class="text-3xl font-bold mb-6 text-center bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">${gym.name}</h4>
+                    
+                    <!-- Price and Rating Box -->
+                    <div class="bg-gradient-to-r from-gray-700 to-gray-600 rounded-lg p-4 mb-6">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <span class="text-yellow-400 text-2xl">⭐</span>
+                                <span class="mr-2 text-xl font-bold text-white">${gym.rating}</span>
+                            </div>
+                            <div class="text-green-400 font-bold text-xl">${gym.price}</div>
+                        </div>
+                        <div class="text-center mt-2">
+                            <span class="bg-blue-600 text-white px-3 py-1 rounded-full text-sm font-medium">${getSportName(sport)}</span>
+                        </div>
+                    </div>
+                    
+                    <p class="text-gray-300 text-base mb-6 leading-relaxed">${gym.description}</p>
+                    <div class="flex flex-wrap gap-2">
+                        ${gym.facilities.slice(0, 3).map(facility => 
+                            `<span class="bg-blue-900 text-blue-200 text-sm px-3 py-2 rounded-lg">${facility}</span>`
+                        ).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showGymDetails(gymId) {
+            const allGyms = [
+                ...gymsData.bodybuilding, 
+                ...gymsData.football, 
+                ...gymsData.swimming, 
+                ...gymsData.volleyball, 
+                ...gymsData.basketball, 
+                ...gymsData.tennis, 
+                ...gymsData.wrestling, 
+                ...gymsData.kickboxing
+            ];
+            currentGym = allGyms.find(gym => gym.id === gymId);
+            
+            document.getElementById('gyms-section').classList.add('hidden');
+            document.getElementById('gym-details').classList.remove('hidden');
+            
+            // Populate gym details
+            document.getElementById('gym-name').textContent = currentGym.name;
+            document.getElementById('gym-description').textContent = currentGym.description;
+            document.getElementById('gym-address').textContent = currentGym.address;
+            document.getElementById('gym-link').href = currentGym.link;
+            document.getElementById('gym-link').textContent = currentGym.link;
+            document.getElementById('gym-rating').textContent = currentGym.rating;
+            document.getElementById('gym-price').textContent = currentGym.price;
+            
+            // Populate facilities with better styling
+            const facilitiesList = document.getElementById('gym-facilities');
+            facilitiesList.innerHTML = currentGym.facilities.map(facility => 
+                `<div class="flex items-center bg-gray-600 rounded-lg p-3 mb-2">
+                    <span class="text-green-400 ml-2">✓</span>
+                    <span class="text-gray-200">${facility}</span>
+                </div>`
+            ).join('');
+            
+            // Display sample images
+            const imagesContainer = document.getElementById('gym-images');
+            const sampleImages = [
+                { emoji: '🏋️', desc: 'سالن اصلی' },
+                { emoji: '💪', desc: 'منطقه تمرین' },
+                { emoji: '🏃', desc: 'بخش کاردیو' },
+                { emoji: '🚿', desc: 'رختکن' }
+            ];
+            
+            imagesContainer.innerHTML = sampleImages.map(img => `
+                <div class="bg-gray-700 rounded-lg p-6 text-center animate-fadeInUp">
+                    <div class="text-5xl mb-3">${img.emoji}</div>
+                    <div class="text-sm text-gray-300">${img.desc}</div>
+                </div>
+            `).join('');
+        }
+
+        function goBack() {
+            document.getElementById('gyms-section').classList.add('hidden');
+            document.getElementById('sports-section').classList.remove('hidden');
+            document.getElementById('welcome-section').classList.remove('hidden');
+        }
+
+        function goBackToGyms() {
+            document.getElementById('gym-details').classList.add('hidden');
+            document.getElementById('gyms-section').classList.remove('hidden');
+        }
+
+        function reserveGym() {
+            document.getElementById('reservation-modal').classList.remove('hidden');
+            document.getElementById('reservation-modal').classList.add('flex');
+        }
+
+        function closeReservationModal() {
+            document.getElementById('reservation-modal').classList.add('hidden');
+            document.getElementById('reservation-modal').classList.remove('flex');
+        }
+
+        // Handle reservation form submission
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Create custom success modal
+            const successModal = document.createElement('div');
+            successModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            successModal.innerHTML = `
+                <div class="bg-gray-800 rounded-xl p-8 max-w-md w-full mx-4 text-center">
+                    <div class="text-6xl mb-4">✅</div>
+                    <h3 class="text-2xl font-bold mb-4 text-green-400">رزرو با موفقیت انجام شد!</h3>
+                    <p class="text-gray-300 mb-6">رزرو شما در باشگاه ${currentGym.name} ثبت شد. به زودی با شما تماس خواهیم گرفت.</p>
+                    <button onclick="this.parentElement.parentElement.remove(); closeReservationModal();" 
+                            class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                        تایید
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(successModal);
+            
+            // Reset form
+            document.getElementById('reservation-form').reset();
+        });
+
+        // Close modal when clicking outside
+        document.getElementById('reservation-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeReservationModal();
+            }
+        });
+
+        // Admin Functions
+        function showAdminLogin() {
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            document.getElementById('admin-login-modal').classList.add('flex');
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('flex');
+            document.getElementById('admin-code').value = '';
+        }
+
+        function showAdminPanel() {
+            // Hide all main sections
+            document.getElementById('welcome-section').classList.add('hidden');
+            document.getElementById('sports-section').classList.add('hidden');
+            document.getElementById('gyms-section').classList.add('hidden');
+            document.getElementById('gym-details').classList.add('hidden');
+            
+            // Show admin panel
+            document.getElementById('admin-panel').classList.remove('hidden');
+            
+            // Initialize admin data
+            populateExistingSports();
+            populateSportSelects();
+            populateExistingGyms();
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            document.getElementById('admin-panel').classList.add('hidden');
+            document.getElementById('welcome-section').classList.remove('hidden');
+            document.getElementById('sports-section').classList.remove('hidden');
+        }
+
+        function showAdminTab(tab) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
+            
+            // Add active class to clicked tab
+            document.getElementById(tab + '-tab').classList.add('active');
+            
+            // Hide all content
+            document.querySelectorAll('.admin-content').forEach(c => c.classList.add('hidden'));
+            
+            // Show selected content
+            document.getElementById('admin-' + tab).classList.remove('hidden');
+        }
+
+        function populateExistingSports() {
+            const container = document.getElementById('existing-sports');
+            const sportKeys = Object.keys(gymsData);
+            
+            const sportNames = {
+                bodybuilding: 'بدنسازی',
+                football: 'فوتبال',
+                swimming: 'شنا',
+                volleyball: 'والیبال',
+                basketball: 'بسکتبال',
+                tennis: 'تنیس',
+                wrestling: 'کشتی',
+                kickboxing: 'کیک بوکس'
+            };
+            
+            const sportEmojis = {
+                bodybuilding: '💪',
+                football: '⚽',
+                swimming: '🏊‍♂️',
+                volleyball: '🏐',
+                basketball: '🏀',
+                tennis: '🎾',
+                wrestling: '🤼‍♂️',
+                kickboxing: '🥊'
+            };
+            
+            container.innerHTML = sportKeys.map(key => `
+                <div class="bg-gray-700 rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center">
+                            <span class="text-3xl ml-3">${sportEmojis[key]}</span>
+                            <div>
+                                <h4 class="font-bold">${sportNames[key]}</h4>
+                                <p class="text-sm text-gray-400">${gymsData[key].length} باشگاه</p>
+                            </div>
+                        </div>
+                        <button onclick="deleteSport('${key}')" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                            حذف
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function populateSportSelects() {
+            const sportNames = {
+                bodybuilding: 'بدنسازی',
+                football: 'فوتبال',
+                swimming: 'شنا',
+                volleyball: 'والیبال',
+                basketball: 'بسکتبال',
+                tennis: 'تنیس',
+                wrestling: 'کشتی',
+                kickboxing: 'کیک بوکس'
+            };
+            
+            const gymSportSelect = document.getElementById('gym-sport-select');
+            const filterSport = document.getElementById('filter-sport');
+            
+            const options = Object.keys(gymsData).map(key => 
+                `<option value="${key}">${sportNames[key]}</option>`
+            ).join('');
+            
+            gymSportSelect.innerHTML = '<option value="">انتخاب ورزش</option>' + options;
+            filterSport.innerHTML = '<option value="">همه ورزش‌ها</option>' + options;
+        }
+
+        function populateExistingGyms() {
+            const container = document.getElementById('existing-gyms');
+            const allGyms = [];
+            
+            Object.keys(gymsData).forEach(sport => {
+                gymsData[sport].forEach(gym => {
+                    allGyms.push({...gym, sport});
+                });
+            });
+            
+            const sportNames = {
+                bodybuilding: 'بدنسازی',
+                football: 'فوتبال',
+                swimming: 'شنا',
+                volleyball: 'والیبال',
+                basketball: 'بسکتبال',
+                tennis: 'تنیس',
+                wrestling: 'کشتی',
+                kickboxing: 'کیک بوکس'
+            };
+            
+            container.innerHTML = allGyms.map(gym => `
+                <div class="bg-gray-700 rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-lg">${gym.name}</h4>
+                                <span class="bg-blue-600 text-white px-2 py-1 rounded text-sm">${sportNames[gym.sport]}</span>
+                            </div>
+                            <p class="text-gray-300 text-sm mb-2">${gym.description.substring(0, 100)}...</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-green-400 font-semibold">${gym.price}</span>
+                                <div class="flex items-center">
+                                    <span class="text-yellow-400 ml-1">⭐</span>
+                                    <span class="text-sm">${gym.rating}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col space-y-2 mr-4">
+                            <button onclick="editGym(${gym.id})" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                                ویرایش
+                            </button>
+                            <button onclick="deleteGym(${gym.id})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                                حذف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterGyms() {
+            const selectedSport = document.getElementById('filter-sport').value;
+            const container = document.getElementById('existing-gyms');
+            
+            if (!selectedSport) {
+                populateExistingGyms();
+                return;
+            }
+            
+            const gyms = gymsData[selectedSport] || [];
+            const sportNames = {
+                bodybuilding: 'بدنسازی',
+                football: 'فوتبال',
+                swimming: 'شنا',
+                volleyball: 'والیبال',
+                basketball: 'بسکتبال',
+                tennis: 'تنیس',
+                wrestling: 'کشتی',
+                kickboxing: 'کیک بوکس'
+            };
+            
+            container.innerHTML = gyms.map(gym => `
+                <div class="bg-gray-700 rounded-lg p-4">
+                    <div class="flex items-center justify-between">
+                        <div class="flex-1">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-bold text-lg">${gym.name}</h4>
+                                <span class="bg-blue-600 text-white px-2 py-1 rounded text-sm">${sportNames[selectedSport]}</span>
+                            </div>
+                            <p class="text-gray-300 text-sm mb-2">${gym.description.substring(0, 100)}...</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-green-400 font-semibold">${gym.price}</span>
+                                <div class="flex items-center">
+                                    <span class="text-yellow-400 ml-1">⭐</span>
+                                    <span class="text-sm">${gym.rating}</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex flex-col space-y-2 mr-4">
+                            <button onclick="editGym(${gym.id})" class="bg-blue-600 hover:bg-blue-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                                ویرایش
+                            </button>
+                            <button onclick="deleteGym(${gym.id})" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded text-sm transition-colors">
+                                حذف
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function deleteSport(sportKey) {
+            if (confirm('آیا از حذف این ورزش و تمام باشگاه‌های مربوط به آن اطمینان دارید؟')) {
+                delete gymsData[sportKey];
+                populateExistingSports();
+                populateSportSelects();
+                updateSportsDisplay();
+                showSuccessMessage('ورزش با موفقیت حذف شد!');
+            }
+        }
+
+        function deleteGym(gymId) {
+            if (confirm('آیا از حذف این باشگاه اطمینان دارید؟')) {
+                Object.keys(gymsData).forEach(sport => {
+                    gymsData[sport] = gymsData[sport].filter(gym => gym.id !== gymId);
+                });
+                populateExistingGyms();
+                showSuccessMessage('باشگاه با موفقیت حذف شد!');
+            }
+        }
+
+        function editGym(gymId) {
+            const allGyms = [];
+            let targetSport = '';
+            
+            Object.keys(gymsData).forEach(sport => {
+                gymsData[sport].forEach(gym => {
+                    if (gym.id === gymId) {
+                        allGyms.push({...gym, sport});
+                        targetSport = sport;
+                    }
+                });
+            });
+            
+            const gym = allGyms[0];
+            if (!gym) return;
+            
+            // Fill form with gym data
+            document.getElementById('gym-name-input').value = gym.name;
+            document.getElementById('gym-sport-select').value = targetSport;
+            document.getElementById('gym-price-input').value = gym.price;
+            document.getElementById('gym-rating-input').value = gym.rating;
+            document.getElementById('gym-area-input').value = gym.area;
+            document.getElementById('gym-price-num-input').value = gym.priceNum;
+            document.getElementById('gym-description-input').value = gym.description;
+            document.getElementById('gym-address-input').value = gym.address;
+            document.getElementById('gym-link-input').value = gym.link;
+            document.getElementById('gym-facilities-input').value = gym.facilities.join('\n');
+            document.getElementById('gym-images-input').value = gym.images ? gym.images.join('\n') : '';
+            
+            // Change form to edit mode
+            const form = document.getElementById('add-gym-form');
+            form.setAttribute('data-edit-id', gymId);
+            form.querySelector('button[type="submit"]').textContent = 'ویرایش باشگاه';
+            
+            // Scroll to form
+            form.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateSportsDisplay() {
+            const container = document.querySelector('#sports-section .grid');
+            const sportNames = {
+                bodybuilding: 'بدنسازی',
+                football: 'فوتبال',
+                swimming: 'شنا',
+                volleyball: 'والیبال',
+                basketball: 'بسکتبال',
+                tennis: 'تنیس',
+                wrestling: 'کشتی',
+                kickboxing: 'کیک بوکس'
+            };
+            
+            const sportEmojis = {
+                bodybuilding: '💪',
+                football: '⚽',
+                swimming: '🏊‍♂️',
+                volleyball: '🏐',
+                basketball: '🏀',
+                tennis: '🎾',
+                wrestling: '🤼‍♂️',
+                kickboxing: '🥊'
+            };
+            
+            const sportDescriptions = {
+                bodybuilding: 'تقویت عضلات و آمادگی جسمانی',
+                football: 'محبوب‌ترین ورزش ایران',
+                swimming: 'ورزش کامل بدن',
+                volleyball: 'ورزش تیمی و هیجان‌انگیز',
+                basketball: 'ورزش سرعت و دقت',
+                tennis: 'ورزش تکنیکی و هیجان‌انگیز',
+                wrestling: 'ورزش باستانی ایران',
+                kickboxing: 'دفاع شخصی و آمادگی کاردیو'
+            };
+            
+            container.innerHTML = Object.keys(gymsData).map((key, index) => `
+                <div class="sport-card rounded-xl p-4 md:p-6 card-hover cursor-pointer animate-bounceIn" style="animation-delay: ${index * 0.1}s" onclick="selectSport('${key}')">
+                    <div class="text-center">
+                        <div class="text-4xl md:text-6xl mb-3 md:mb-4 animate-float">${sportEmojis[key]}</div>
+                        <h3 class="text-xl md:text-2xl font-bold mb-2 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">${sportNames[key]}</h3>
+                        <p class="text-gray-400 text-sm md:text-base">${sportDescriptions[key]}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showSuccessMessage(message) {
+            const successModal = document.createElement('div');
+            successModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+            successModal.innerHTML = `
+                <div class="bg-gray-800 rounded-xl p-8 max-w-md w-full mx-4 text-center">
+                    <div class="text-6xl mb-4">✅</div>
+                    <h3 class="text-2xl font-bold mb-4 text-green-400">${message}</h3>
+                    <button onclick="this.parentElement.parentElement.remove();" 
+                            class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                        تایید
+                    </button>
+                </div>
+            `;
+            
+            document.body.appendChild(successModal);
+            
+            // Auto remove after 3 seconds
+            setTimeout(() => {
+                if (successModal.parentElement) {
+                    successModal.remove();
+                }
+            }, 3000);
+        }
+
+        // Admin Login Form Handler
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const enteredCode = document.getElementById('admin-code').value;
+            
+            if (enteredCode === ADMIN_CODE) {
+                isAdminLoggedIn = true;
+                closeAdminLogin();
+                showAdminPanel();
+                showSuccessMessage('ورود موفقیت‌آمیز! خوش آمدید مدیر عزیز');
+            } else {
+                // Show error message
+                const errorModal = document.createElement('div');
+                errorModal.className = 'fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50';
+                errorModal.innerHTML = `
+                    <div class="bg-gray-800 rounded-xl p-8 max-w-md w-full mx-4 text-center">
+                        <div class="text-6xl mb-4">❌</div>
+                        <h3 class="text-2xl font-bold mb-4 text-red-400">کد مدیریت اشتباه است!</h3>
+                        <p class="text-gray-300 mb-6">لطفاً کد صحیح را وارد کنید.</p>
+                        <button onclick="this.parentElement.parentElement.remove();" 
+                                class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-6 rounded-lg transition-colors">
+                            تایید
+                        </button>
+                    </div>
+                `;
+                
+                document.body.appendChild(errorModal);
+                document.getElementById('admin-code').value = '';
+            }
+        });
+
+        // Add Sport Form Handler
+        document.getElementById('add-sport-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const sportName = document.getElementById('sport-name').value;
+            const sportKey = document.getElementById('sport-key').value;
+            const sportEmoji = document.getElementById('sport-emoji').value;
+            const sportDescription = document.getElementById('sport-description').value;
+            
+            // Check if sport key already exists
+            if (gymsData[sportKey]) {
+                alert('این کلید ورزش قبلاً استفاده شده است!');
+                return;
+            }
+            
+            // Add new sport
+            gymsData[sportKey] = [];
+            
+            // Reset form
+            this.reset();
+            
+            // Update displays
+            populateExistingSports();
+            populateSportSelects();
+            updateSportsDisplay();
+            
+            showSuccessMessage('ورزش جدید با موفقیت اضافه شد!');
+        });
+
+        // Add Gym Form Handler
+        document.getElementById('add-gym-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const isEdit = this.hasAttribute('data-edit-id');
+            const editId = isEdit ? parseInt(this.getAttribute('data-edit-id')) : null;
+            
+            const gymName = document.getElementById('gym-name-input').value;
+            const gymSport = document.getElementById('gym-sport-select').value;
+            const gymPrice = document.getElementById('gym-price-input').value;
+            const gymRating = parseFloat(document.getElementById('gym-rating-input').value);
+            const gymArea = document.getElementById('gym-area-input').value;
+            const gymPriceNum = parseInt(document.getElementById('gym-price-num-input').value);
+            const gymDescription = document.getElementById('gym-description-input').value;
+            const gymAddress = document.getElementById('gym-address-input').value;
+            const gymLink = document.getElementById('gym-link-input').value;
+            const gymFacilities = document.getElementById('gym-facilities-input').value.split('\n').filter(f => f.trim());
+            const gymImages = document.getElementById('gym-images-input').value.split('\n').filter(img => img.trim());
+            
+            const gymData = {
+                id: isEdit ? editId : nextGymId++,
+                name: gymName,
+                description: gymDescription,
+                address: gymAddress,
+                link: gymLink,
+                facilities: gymFacilities,
+                rating: gymRating,
+                price: gymPrice,
+                priceNum: gymPriceNum,
+                area: gymArea,
+                images: gymImages.length > 0 ? gymImages : undefined
+            };
+            
+            if (isEdit) {
+                // Remove old gym from all sports
+                Object.keys(gymsData).forEach(sport => {
+                    gymsData[sport] = gymsData[sport].filter(gym => gym.id !== editId);
+                });
+                
+                // Add updated gym to selected sport
+                gymsData[gymSport].push(gymData);
+                
+                // Reset form
+                this.removeAttribute('data-edit-id');
+                this.querySelector('button[type="submit"]').textContent = 'افزودن باشگاه';
+                
+                showSuccessMessage('باشگاه با موفقیت ویرایش شد!');
+            } else {
+                // Add new gym
+                gymsData[gymSport].push(gymData);
+                showSuccessMessage('باشگاه جدید با موفقیت اضافه شد!');
+            }
+            
+            // Reset form
+            this.reset();
+            
+            // Update displays
+            populateExistingGyms();
+        });
+
+        // Close admin login modal when clicking outside
+        document.getElementById('admin-login-modal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAdminLogin();
+            }
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        }
+
+        // Initialize search functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            initSearch();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'969e42c0f2c9562f',t:'MTc1NDMxMjY2OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
